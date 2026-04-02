@@ -26,6 +26,8 @@ library
     Exercises.E10Writer
     Exercises.E11State
     Exercises.E12List
+    Exercises.E13MonadTransformer
+    Exercises.E14FreeMonad
   build-depends:
     base >= 4.17 && < 5
 
