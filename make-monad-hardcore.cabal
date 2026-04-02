@@ -35,8 +35,14 @@ test-suite tests
   hs-source-dirs:  test
   main-is:         Main.hs
   other-modules:
+    Test.E01Category
     Test.E06Identity
     Test.E07Maybe
+    Test.E08Either
+    Test.E09Reader
+    Test.E10Writer
+    Test.E11State
+    Test.E12List
   build-depends:
     base >= 4.17 && < 5,
     make-monad-hardcore,
