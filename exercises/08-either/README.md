@@ -1,5 +1,11 @@
 # 08: Either モナド
 
+---
+[< Previous: 07 Maybe](../07-maybe/) | [Next: 09 Reader >](../09-reader/)
+---
+
+**Source:** [`src/Exercises/E08Either.hs`](../../src/Exercises/E08Either.hs)
+
 ## 概要
 
 Either e は **エラー情報付きで失敗するかもしれない計算** を表すモナド。

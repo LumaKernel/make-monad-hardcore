@@ -1,5 +1,11 @@
 # 01: 圏 (Category)
 
+---
+[Next: 02 Functor >](../02-functor/)
+---
+
+**Source:** [`src/Exercises/E01Category.hs`](../../src/Exercises/E01Category.hs)
+
 ## 定義
 
 **圏** C は以下の要素からなる:

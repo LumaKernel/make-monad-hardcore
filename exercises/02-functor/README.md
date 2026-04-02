@@ -1,5 +1,11 @@
 # 02: 関手 (Functor)
 
+---
+[< Previous: 01 Category](../01-category/) | [Next: 03 Natural Transformation >](../03-natural-transformation/)
+---
+
+**Source:** [`src/Exercises/E02Functor.hs`](../../src/Exercises/E02Functor.hs)
+
 ## 定義
 
 圏 C から圏 D への **関手** F は以下からなる:

@@ -1,5 +1,11 @@
 # 11: State モナド
 
+---
+[< Previous: 10 Writer](../10-writer/) | [Next: 12 List >](../12-list/)
+---
+
+**Source:** [`src/Exercises/E11State.hs`](../../src/Exercises/E11State.hs)
+
 ## 概要
 
 State s は **状態 s を読み書きする計算** を表すモナド。

@@ -1,5 +1,11 @@
 # 14: Free Monad (自由モナド)
 
+---
+[< Previous: 13 Monad Transformer](../13-monad-transformer/)
+---
+
+**Source:** [`src/Exercises/E14FreeMonad.hs`](../../src/Exercises/E14FreeMonad.hs)
+
 ## 「自由」とは何か
 
 代数学における「自由構造」の概念:

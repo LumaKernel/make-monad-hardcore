@@ -1,5 +1,11 @@
 # 05: モナド (Monad)
 
+---
+[< Previous: 04 Applicative](../04-applicative/) | [Next: 06 Identity >](../06-identity/)
+---
+
+**Source:** [`src/Exercises/E05Monad.hs`](../../src/Exercises/E05Monad.hs)
+
 ## 圏論的定義
 
 圏 C 上の **モナド** は三つ組 (T, η, μ):

@@ -1,5 +1,11 @@
 # 04: Applicative Functor (アプリカティブ関手)
 
+---
+[< Previous: 03 Natural Transformation](../03-natural-transformation/) | [Next: 05 Monad >](../05-monad/)
+---
+
+**Source:** [`src/Exercises/E04Applicative.hs`](../../src/Exercises/E04Applicative.hs)
+
 ## 背景: モノイダル圏
 
 **モノイダル圏** (monoidal category) は圏にモノイダル構造を追加したもの:

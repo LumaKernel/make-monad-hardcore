@@ -1,5 +1,11 @@
 # 10: Writer モナド
 
+---
+[< Previous: 09 Reader](../09-reader/) | [Next: 11 State >](../11-state/)
+---
+
+**Source:** [`src/Exercises/E10Writer.hs`](../../src/Exercises/E10Writer.hs)
+
 ## 概要
 
 Writer w は **ログ w を蓄積する計算** を表すモナド。

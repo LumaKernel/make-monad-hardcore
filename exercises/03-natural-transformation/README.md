@@ -1,5 +1,11 @@
 # 03: 自然変換 (Natural Transformation)
 
+---
+[< Previous: 02 Functor](../02-functor/) | [Next: 04 Applicative >](../04-applicative/)
+---
+
+**Source:** [`src/Exercises/E03NaturalTransformation.hs`](../../src/Exercises/E03NaturalTransformation.hs)
+
 ## 定義
 
 関手 F, G : C → D に対して、**自然変換** η : F ⇒ G は

@@ -1,5 +1,11 @@
 # 12: List モナド
 
+---
+[< Previous: 11 State](../11-state/) | [Next: 13 Monad Transformer >](../13-monad-transformer/)
+---
+
+**Source:** [`src/Exercises/E12List.hs`](../../src/Exercises/E12List.hs)
+
 ## 概要
 
 List は **非決定性計算** (nondeterministic computation) を表すモナド。

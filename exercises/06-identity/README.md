@@ -1,5 +1,11 @@
 # 06: Identity モナド
 
+---
+[< Previous: 05 Monad](../05-monad/) | [Next: 07 Maybe >](../07-maybe/)
+---
+
+**Source:** [`src/Exercises/E06Identity.hs`](../../src/Exercises/E06Identity.hs)
+
 ## 概要
 
 Identity は **最も単純なモナド**。何の計算効果 (computational effect) も持たない。

@@ -1,5 +1,11 @@
 # 09: Reader モナド
 
+---
+[< Previous: 08 Either](../08-either/) | [Next: 10 Writer >](../10-writer/)
+---
+
+**Source:** [`src/Exercises/E09Reader.hs`](../../src/Exercises/E09Reader.hs)
+
 ## 概要
 
 Reader r は **共有された環境 r を読み取る計算** を表すモナド。
