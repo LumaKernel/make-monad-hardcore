@@ -17,8 +17,7 @@
 -- つまり Functor は Hask圏からHask圏への自己関手 (endofunctor)。
 module Exercises.E02Functor where
 
-import Prelude (($))
-import Exercises.E01Category (identity, compose)
+import Prelude ()
 
 -- | 自前の Functor 型クラス。
 --

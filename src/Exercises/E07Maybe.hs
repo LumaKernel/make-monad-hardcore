@@ -13,7 +13,7 @@
 --     つまり「失敗の伝播」を表現している。
 module Exercises.E07Maybe where
 
-import Prelude (($), undefined)
+import Prelude (undefined)
 import Exercises.E02Functor (MyFunctor(..))
 import Exercises.E04Applicative (MyApplicative(..))
 import Exercises.E05Monad (MyMonad(..))

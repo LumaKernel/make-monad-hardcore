@@ -9,7 +9,7 @@
 --   - Monad Transformer の基底として使う (後の章で)
 module Exercises.E06Identity where
 
-import Prelude (($), undefined)
+import Prelude (undefined)
 import Exercises.E02Functor (MyFunctor(..))
 import Exercises.E04Applicative (MyApplicative(..))
 import Exercises.E05Monad (MyMonad(..))

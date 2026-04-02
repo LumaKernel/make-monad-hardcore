@@ -29,7 +29,7 @@
 --   4. Interchange:  u <*> pure y = pure ($ y) <*> u
 module Exercises.E04Applicative where
 
-import Prelude (($))
+import Prelude ()
 import Exercises.E02Functor (MyFunctor(..))
 
 -- | 自前の Applicative 型クラス。

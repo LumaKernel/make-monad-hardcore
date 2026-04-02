@@ -18,7 +18,7 @@
 --   - 恒等射 = id
 module Exercises.E01Category where
 
-import Prelude (($), undefined)
+import Prelude (undefined)
 
 -- | 恒等射を定義せよ。
 --

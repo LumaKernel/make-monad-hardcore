@@ -15,7 +15,7 @@
 --   左随伴が「環境を付加」、右随伴が「環境から読む」。
 module Exercises.E09Reader where
 
-import Prelude (($), undefined)
+import Prelude (undefined)
 import Exercises.E02Functor (MyFunctor(..))
 import Exercises.E04Applicative (MyApplicative(..))
 import Exercises.E05Monad (MyMonad(..))

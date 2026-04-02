@@ -19,7 +19,7 @@
 --     (最初の計算で得た新状態を次の計算に渡す)
 module Exercises.E11State where
 
-import Prelude (($), undefined)
+import Prelude (undefined)
 import Exercises.E02Functor (MyFunctor(..))
 import Exercises.E04Applicative (MyApplicative(..))
 import Exercises.E05Monad (MyMonad(..))

@@ -38,8 +38,7 @@
 --     (>>=) :: T(A) → (A → T(B)) → T(B)
 module Exercises.E05Monad where
 
-import Prelude (($))
-import Exercises.E02Functor (MyFunctor(..))
+import Prelude ()
 import Exercises.E04Applicative (MyApplicative(..))
 
 -- | 自前の Monad 型クラス。

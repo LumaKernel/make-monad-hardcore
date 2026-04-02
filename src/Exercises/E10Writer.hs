@@ -16,7 +16,7 @@
 --     Writer: 随伴 (- × w) ⊣ (w → -) の左随伴 (のモナド版)
 module Exercises.E10Writer where
 
-import Prelude (($), undefined)
+import Prelude (undefined)
 import Exercises.E02Functor (MyFunctor(..))
 import Exercises.E04Applicative (MyApplicative(..))
 import Exercises.E05Monad (MyMonad(..))

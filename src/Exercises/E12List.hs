@@ -15,7 +15,7 @@
 --     これはリスト内包表記の意味論そのもの。
 module Exercises.E12List where
 
-import Prelude (($), undefined)
+import Prelude (undefined)
 import Exercises.E02Functor (MyFunctor(..))
 import Exercises.E04Applicative (MyApplicative(..))
 import Exercises.E05Monad (MyMonad(..))
