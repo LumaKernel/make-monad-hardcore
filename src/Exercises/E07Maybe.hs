@@ -13,38 +13,26 @@
 --     つまり「失敗の伝播」を表現している。
 module Exercises.E07Maybe where
 
-import Prelude (undefined)
+import Prelude ()
 import Exercises.E02Functor (MyFunctor(..))
 import Exercises.E04Applicative (MyApplicative(..))
 import Exercises.E05Monad (MyMonad(..))
 
 -- | 自前の Maybe 型。
--- Prelude の Maybe を隠して自分で定義する。
 data MyMaybe a
   = MyNothing
   | MyJust a
 
--- | TODO: MyFunctor インスタンスを実装せよ。
---
--- MyNothing に対して fmap f を適用すると？
--- MyJust x に対して fmap f を適用すると？
 instance MyFunctor MyMaybe where
-  myFmap = undefined
+  myFmap _ MyNothing = MyNothing
+  myFmap f (MyJust x) = MyJust (f x)
 
--- | TODO: MyApplicative インスタンスを実装せよ。
 instance MyApplicative MyMaybe where
-  myPure = undefined
-  myAp = undefined
+  myPure = MyJust
+  myAp MyNothing _ = MyNothing
+  myAp _ MyNothing = MyNothing
+  myAp (MyJust f) (MyJust x) = MyJust (f x)
 
--- | TODO: MyMonad インスタンスを実装せよ。
---
--- bind の直感:
---   「計算が失敗していたら、残りの計算をスキップする」
---   これがモナドによる「短絡評価」の正体。
---
--- join の観点で考えると:
---   MyJust (MyJust x) → MyJust x
---   MyJust MyNothing  → MyNothing
---   MyNothing         → MyNothing
 instance MyMonad MyMaybe where
-  myBind = undefined
+  myBind MyNothing _ = MyNothing
+  myBind (MyJust x) f = f x

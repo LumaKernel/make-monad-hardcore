@@ -12,7 +12,7 @@
 --   - μ_A : e + (e + A) → e + A はエラーの伝播
 module Exercises.E08Either where
 
-import Prelude (undefined)
+import Prelude ()
 import Exercises.E02Functor (MyFunctor(..))
 import Exercises.E04Applicative (MyApplicative(..))
 import Exercises.E05Monad (MyMonad(..))
@@ -22,16 +22,16 @@ data MyEither e a
   = MyLeft e
   | MyRight a
 
--- | TODO: MyFunctor インスタンスを実装せよ。
--- 注意: MyEither e が関手。e は固定されたパラメータ。
 instance MyFunctor (MyEither e) where
-  myFmap = undefined
+  myFmap _ (MyLeft e) = MyLeft e
+  myFmap f (MyRight x) = MyRight (f x)
 
--- | TODO: MyApplicative インスタンスを実装せよ。
 instance MyApplicative (MyEither e) where
-  myPure = undefined
-  myAp = undefined
+  myPure = MyRight
+  myAp (MyLeft e) _ = MyLeft e
+  myAp _ (MyLeft e) = MyLeft e
+  myAp (MyRight f) (MyRight x) = MyRight (f x)
 
--- | TODO: MyMonad インスタンスを実装せよ。
 instance MyMonad (MyEither e) where
-  myBind = undefined
+  myBind (MyLeft e) _ = MyLeft e
+  myBind (MyRight x) f = f x

@@ -19,7 +19,7 @@
 --     (最初の計算で得た新状態を次の計算に渡す)
 module Exercises.E11State where
 
-import Prelude (undefined)
+import Prelude ()
 import Exercises.E02Functor (MyFunctor(..))
 import Exercises.E04Applicative (MyApplicative(..))
 import Exercises.E05Monad (MyMonad(..))
@@ -27,21 +27,22 @@ import Exercises.E05Monad (MyMonad(..))
 -- | State 型。s -> (s, a) の newtype ラッパー。
 newtype State s a = State { runState :: s -> (s, a) }
 
--- | TODO: MyFunctor インスタンスを実装せよ。
 instance MyFunctor (State s) where
-  myFmap = undefined
+  myFmap f (State sa) = State (\s ->
+    let (s', a) = sa s
+    in (s', f a))
 
--- | TODO: MyApplicative インスタンスを実装せよ。
 instance MyApplicative (State s) where
-  myPure = undefined
-  myAp = undefined
+  myPure a = State (\s -> (s, a))
+  myAp (State sf) (State sx) = State (\s ->
+    let (s', f) = sf s
+        (s'', x) = sx s'
+    in (s'', f x))
 
--- | TODO: MyMonad インスタンスを実装せよ。
--- ヒント: bind の型を展開すると
---   (s -> (s, a)) -> (a -> s -> (s, b)) -> (s -> (s, b))
--- 状態の受け渡しを明示的に書く。
 instance MyMonad (State s) where
-  myBind = undefined
+  myBind (State sa) f = State (\s ->
+    let (s', a) = sa s
+    in runState (f a) s')
 
 -- | 状態を取得する。
 get :: State s s

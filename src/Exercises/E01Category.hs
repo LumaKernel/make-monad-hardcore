@@ -18,21 +18,21 @@
 --   - 恒等射 = id
 module Exercises.E01Category where
 
-import Prelude (undefined)
+import Prelude ()
 
 -- | 恒等射を定義せよ。
 --
 -- 圏の公理における恒等射 id_A : A → A に対応する。
 -- 任意の型 a について、a の値をそのまま返す関数。
 identity :: a -> a
-identity = undefined
+identity x = x
 
 -- | 射の合成を定義せよ。
 --
 -- 圏の公理における合成 ∘ に対応する。
 -- g : B → C と f : A → B を受け取り、g ∘ f : A → C を返す。
 compose :: (b -> c) -> (a -> b) -> (a -> c)
-compose = undefined
+compose g f x = g (f x)
 
 -- | 合成の別記法（パイプライン的に左から右へ）
 --
