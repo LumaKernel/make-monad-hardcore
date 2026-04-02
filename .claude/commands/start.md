@@ -22,6 +22,7 @@ description: "学習を開始/再開する。環境構築から演習まで全�
 - Docker イメージをビルド (`docker build -t make-monad-hardcore .`)
 - ビルドが通ることを確認
 - info.ignore.md に `env_ready: true` を記録
+- ツールのインストールを案内する際は、必ずWebSearchなどで公式情報を確認してから提示する。記憶に頼ったURLやコマンドを提案しない
 
 #### Step 2: 自己紹介と前提確認
 ユーザーに聞く:
