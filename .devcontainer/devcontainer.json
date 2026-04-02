@@ -1,0 +1,14 @@
+{
+  "name": "Make Monad Hardcore",
+  "image": "haskell:9.6",
+  "features": {},
+  "postCreateCommand": "cabal update && cabal build --only-dependencies",
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "haskell.haskell",
+        "justusadam.language-haskell"
+      ]
+    }
+  }
+}

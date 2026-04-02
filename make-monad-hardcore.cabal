@@ -1,0 +1,43 @@
+cabal-version: 3.0
+name:          make-monad-hardcore
+version:       0.1.0.0
+synopsis:      Learn monads by building them — with category theory
+license:       MIT
+
+common common
+  default-language: GHC2021
+  ghc-options:      -Wall
+  default-extensions:
+    NoImplicitPrelude
+
+library
+  import:          common
+  hs-source-dirs:  src
+  exposed-modules:
+    Exercises.E01Category
+    Exercises.E02Functor
+    Exercises.E03NaturalTransformation
+    Exercises.E04Applicative
+    Exercises.E05Monad
+    Exercises.E06Identity
+    Exercises.E07Maybe
+    Exercises.E08Either
+    Exercises.E09Reader
+    Exercises.E10Writer
+    Exercises.E11State
+    Exercises.E12List
+  build-depends:
+    base >= 4.17 && < 5
+
+test-suite tests
+  import:          common
+  type:            exitcode-stdio-1.0
+  hs-source-dirs:  test
+  main-is:         Main.hs
+  other-modules:
+    Test.E06Identity
+    Test.E07Maybe
+  build-depends:
+    base >= 4.17 && < 5,
+    make-monad-hardcore,
+    QuickCheck >= 2.14
