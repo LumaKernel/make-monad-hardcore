@@ -15,7 +15,7 @@
 --     これはリスト内包表記の意味論そのもの。
 module Exercises.E12List where
 
-import Prelude (undefined)
+import Prelude ()
 import Exercises.E02Functor (MyFunctor(..))
 import Exercises.E04Applicative (MyApplicative(..))
 import Exercises.E05Monad (MyMonad(..))
@@ -35,17 +35,15 @@ myConcat :: MyList (MyList a) -> MyList a
 myConcat MyNil = MyNil
 myConcat (MyCons xs xss) = myAppend xs (myConcat xss)
 
--- | TODO: MyFunctor インスタンスを実装せよ。
 instance MyFunctor MyList where
-  myFmap = undefined
+  myFmap _ MyNil = MyNil
+  myFmap f (MyCons x xs) = MyCons (f x) (myFmap f xs)
 
--- | TODO: MyApplicative インスタンスを実装せよ。
 instance MyApplicative MyList where
-  myPure = undefined
-  myAp = undefined
+  myPure x = MyCons x MyNil
+  myAp MyNil _ = MyNil
+  myAp (MyCons f fs) xs = myAppend (myFmap f xs) (myAp fs xs)
 
--- | TODO: MyMonad インスタンスを実装せよ。
--- ヒント: concatMap を思い出そう。
--- bind = fmap してから concat (= join)。
 instance MyMonad MyList where
-  myBind = undefined
+  myBind MyNil _ = MyNil
+  myBind (MyCons x xs) f = myAppend (f x) (myBind xs f)

@@ -16,7 +16,7 @@
 --   このような構成を手動で与えている。
 module Exercises.E13MonadTransformer where
 
-import Prelude (undefined)
+import Prelude ()
 import Exercises.E02Functor (MyFunctor(..))
 import Exercises.E04Applicative (MyApplicative(..))
 import Exercises.E05Monad (MyMonad(..))
@@ -32,62 +32,58 @@ class MyMonadTrans t where
 -- ================================================================
 
 -- | MaybeT m a ≅ m (MyMaybe a)
---
--- 「m の効果」と「失敗するかもしれない」を組み合わせる。
 newtype MaybeT m a = MaybeT { runMaybeT :: m (MyMaybe a) }
 
 data MyMaybe a = MyNothing | MyJust a
 
--- | TODO: MyFunctor インスタンスを実装せよ。
--- ヒント: 外側の m に fmap し、内側の MyMaybe にも fmap する。
 instance MyFunctor m => MyFunctor (MaybeT m) where
-  myFmap = undefined
+  myFmap f (MaybeT m) = MaybeT (myFmap go m)
+    where
+      go MyNothing  = MyNothing
+      go (MyJust x) = MyJust (f x)
 
--- | TODO: MyApplicative インスタンスを実装せよ。
 instance MyMonad m => MyApplicative (MaybeT m) where
-  myPure = undefined
-  myAp = undefined
+  myPure x = MaybeT (myReturn (MyJust x))
+  myAp (MaybeT mf) (MaybeT mx) = MaybeT (myBind mf go)
+    where
+      go MyNothing  = myReturn MyNothing
+      go (MyJust f) = myBind mx (\case_
+        -> case case_ of
+             MyNothing -> myReturn MyNothing
+             MyJust x  -> myReturn (MyJust (f x)))
 
--- | TODO: MyMonad インスタンスを実装せよ。
--- ヒント: 外側の m で bind し、内側の MyMaybe をパターンマッチする。
 instance MyMonad m => MyMonad (MaybeT m) where
-  myBind = undefined
+  myBind (MaybeT m) f = MaybeT (myBind m go)
+    where
+      go MyNothing  = myReturn MyNothing
+      go (MyJust x) = runMaybeT (f x)
 
--- | TODO: MyMonadTrans インスタンスを実装せよ。
--- lift は m a → m (MyMaybe a) に変換する。
--- つまり m の結果を MyJust で包む。
 instance MyMonadTrans MaybeT where
-  myLift = undefined
+  myLift m = MaybeT (myBind m (\x -> myReturn (MyJust x)))
 
 -- ================================================================
 -- ReaderT: Reader + 任意のモナド m
 -- ================================================================
 
 -- | ReaderT r m a ≅ r → m a
---
--- 「m の効果」と「環境の読み取り」を組み合わせる。
--- ReaderT は最も自然な Transformer の一つ。
--- Reader r a = ReaderT r Identity a
 newtype ReaderT r m a = ReaderT { runReaderT :: r -> m a }
 
--- | TODO: MyFunctor インスタンスを実装せよ。
 instance MyFunctor m => MyFunctor (ReaderT r m) where
-  myFmap = undefined
+  myFmap f (ReaderT g) = ReaderT (\r -> myFmap f (g r))
 
--- | TODO: MyApplicative インスタンスを実装せよ。
 instance MyMonad m => MyApplicative (ReaderT r m) where
-  myPure = undefined
-  myAp = undefined
+  myPure x = ReaderT (\_ -> myReturn x)
+  myAp (ReaderT rf) (ReaderT rx) = ReaderT (\r ->
+    myBind (rf r) (\f ->
+      myBind (rx r) (\x ->
+        myReturn (f x))))
 
--- | TODO: MyMonad インスタンスを実装せよ。
 instance MyMonad m => MyMonad (ReaderT r m) where
-  myBind = undefined
+  myBind (ReaderT ra) f = ReaderT (\r ->
+    myBind (ra r) (\a -> runReaderT (f a) r))
 
--- | TODO: MyMonadTrans インスタンスを実装せよ。
--- lift は m a → (r → m a) に変換する。
--- 環境 r を無視して m をそのまま返す。
 instance MyMonadTrans (ReaderT r) where
-  myLift = undefined
+  myLift ma = ReaderT (\_ -> ma)
 
 -- | 環境を取得する。
 askT :: MyMonad m => ReaderT r m r

@@ -15,7 +15,7 @@
 --   左随伴が「環境を付加」、右随伴が「環境から読む」。
 module Exercises.E09Reader where
 
-import Prelude (undefined)
+import Prelude ()
 import Exercises.E02Functor (MyFunctor(..))
 import Exercises.E04Applicative (MyApplicative(..))
 import Exercises.E05Monad (MyMonad(..))
@@ -23,24 +23,16 @@ import Exercises.E05Monad (MyMonad(..))
 -- | Reader 型。r → a の newtype ラッパー。
 newtype Reader r a = Reader { runReader :: r -> a }
 
--- | TODO: MyFunctor インスタンスを実装せよ。
--- ヒント: fmap は関数合成と深い関係がある。
 instance MyFunctor (Reader r) where
-  myFmap = undefined
+  myFmap f (Reader g) = Reader (\r -> f (g r))
 
--- | TODO: MyApplicative インスタンスを実装せよ。
 instance MyApplicative (Reader r) where
-  myPure = undefined
-  myAp = undefined
+  myPure x = Reader (\_ -> x)
+  myAp (Reader rf) (Reader rx) = Reader (\r -> rf r (rx r))
 
--- | TODO: MyMonad インスタンスを実装せよ。
--- ヒント: bind の型を展開すると
---   (r -> a) -> (a -> r -> b) -> (r -> b)
--- 環境 r をどう扱えばよいか？
 instance MyMonad (Reader r) where
-  myBind = undefined
+  myBind (Reader ra) f = Reader (\r -> runReader (f (ra r)) r)
 
 -- | 環境を取得する基本操作。
--- ask :: Reader r r
 ask :: Reader r r
 ask = Reader (\r -> r)

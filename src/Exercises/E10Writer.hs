@@ -16,7 +16,7 @@
 --     Writer: 随伴 (- × w) ⊣ (w → -) の左随伴 (のモナド版)
 module Exercises.E10Writer where
 
-import Prelude (undefined)
+import Prelude ()
 import Exercises.E02Functor (MyFunctor(..))
 import Exercises.E04Applicative (MyApplicative(..))
 import Exercises.E05Monad (MyMonad(..))
@@ -29,21 +29,17 @@ class MyMonoid w where
 -- | Writer 型。(w, a) の newtype ラッパー。
 newtype Writer w a = Writer { runWriter :: (w, a) }
 
--- | TODO: MyFunctor インスタンスを実装せよ。
 instance MyFunctor (Writer w) where
-  myFmap = undefined
+  myFmap f (Writer (w, a)) = Writer (w, f a)
 
--- | TODO: MyApplicative インスタンスを実装せよ。
 instance MyMonoid w => MyApplicative (Writer w) where
-  myPure = undefined
-  myAp = undefined
+  myPure a = Writer (myMempty, a)
+  myAp (Writer (w1, f)) (Writer (w2, x)) = Writer (myMappend w1 w2, f x)
 
--- | TODO: MyMonad インスタンスを実装せよ。
--- ヒント: bind の型を展開すると
---   (w, a) -> (a -> (w, b)) -> (w, b)
--- ログ w をどう合成するか？
 instance MyMonoid w => MyMonad (Writer w) where
-  myBind = undefined
+  myBind (Writer (w1, a)) f =
+    let Writer (w2, b) = f a
+    in Writer (myMappend w1 w2, b)
 
 -- | ログを書き込む基本操作。
 tell :: w -> Writer w ()

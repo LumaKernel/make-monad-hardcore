@@ -16,93 +16,54 @@
 --   3. テスタビリティ (副作用のモック)
 module Exercises.E14FreeMonad where
 
-import Prelude (undefined, String)
+import Prelude (String)
 import Exercises.E02Functor (MyFunctor(..))
 import Exercises.E04Applicative (MyApplicative(..))
 import Exercises.E05Monad (MyMonad(..))
 
 -- | Free モナドの定義。
---
--- data Free f a = Pure a | Free (f (Free f a))
---
--- 直感:
---   - Pure a: 計算が完了し、結果 a を返す
---   - Free (f (Free f a)): 関手 f で一段の「命令」を表し、
---     その続きがまた Free f a (再帰的な構文木)
---
--- これは構文木 (AST) そのもの。
--- f が「命令の種類」を定義し、Free f がそれをモナドにする。
 data Free f a
   = Pure a
   | Free (f (Free f a))
 
--- | TODO: MyFunctor インスタンスを実装せよ。
--- ヒント:
---   Pure a の場合: Pure (f a)
---   Free fa の場合: 再帰的に fmap する
 instance MyFunctor f => MyFunctor (Free f) where
-  myFmap = undefined
+  myFmap f (Pure a) = Pure (f a)
+  myFmap f (Free fa) = Free (myFmap (myFmap f) fa)
 
--- | TODO: MyApplicative インスタンスを実装せよ。
 instance MyFunctor f => MyApplicative (Free f) where
-  myPure = undefined
-  myAp = undefined
+  myPure = Pure
+  myAp (Pure f) x = myFmap f x
+  myAp (Free ff) x = Free (myFmap (\f -> myAp f x) ff)
 
--- | TODO: MyMonad インスタンスを実装せよ。
--- ヒント:
---   Pure a >>= f = f a  (完了した計算は関数をそのまま適用)
---   Free fa >>= f = Free (fmap (>>= f) fa)  (構文木を再帰的に変換)
 instance MyFunctor f => MyMonad (Free f) where
-  myBind = undefined
+  myBind (Pure a) f = f a
+  myBind (Free fa) f = Free (myFmap (\m -> myBind m f) fa)
 
 -- | 関手の値を Free モナドに持ち上げる。
--- これが「一つの命令」をモナドに埋め込む基本操作。
 liftFree :: MyFunctor f => f a -> Free f a
 liftFree fa = Free (myFmap Pure fa)
 
 -- | Free モナドを解釈する。
--- 自然変換 f ⇒ m を与えると、Free f a → m a に変換できる。
--- これが「記述と実行の分離」の核心。
---
--- TODO: 実装せよ。
--- ヒント:
---   Pure a → myReturn a
---   Free fa → interpret の再帰と myBind
 foldFree :: MyMonad m => (forall x. f x -> m x) -> Free f a -> m a
-foldFree _interpret _free = undefined
+foldFree _nat (Pure a) = myReturn a
+foldFree nat (Free fa) = myBind (nat fa) (foldFree nat)
 
 -- ================================================================
 -- 例: 簡単な Key-Value Store DSL
 -- ================================================================
 
--- | KVStore の命令セット (関手)。
--- 型パラメータ next は「この命令の後の続き」を表す。
 data KVStoreF next
-  = Put String String next       -- キーと値をセットし、続行
-  | Get String (String -> next)  -- キーを取得し、結果を続きに渡す
+  = Put String String next
+  | Get String (String -> next)
 
--- | KVStoreF は関手。
--- next の部分に fmap を適用する。
 instance MyFunctor KVStoreF where
   myFmap f (Put k v next)    = Put k v (f next)
   myFmap f (Get k callback)  = Get k (\s -> f (callback s))
 
--- | KVStore モナド = Free KVStoreF
 type KVStore a = Free KVStoreF a
 
--- | 値をセットする命令。
 putKV :: String -> String -> KVStore ()
 putKV k v = liftFree (Put k v ())
 
--- | 値を取得する命令。
 getKV :: String -> KVStore String
 getKV k = liftFree (Get k (\s -> s))
-
--- 使い方 (穴埋め完了後):
---
--- program :: KVStore String
--- program = putKV "name" "Haskell" `myBind` \_ ->
---           getKV "name"
---
--- これは構文木であり、まだ何も実行していない。
--- foldFree に具体的な解釈関数を渡すことで初めて実行される。
