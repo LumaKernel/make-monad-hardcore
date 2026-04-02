@@ -9,3 +9,4 @@ cabal.sandbox.config
 *.hp
 *.tix
 .ghc.environment.*
+*.ignore.*
