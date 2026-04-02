@@ -12,6 +12,8 @@ import qualified Test.E09Reader as E09
 import qualified Test.E10Writer as E10
 import qualified Test.E11State as E11
 import qualified Test.E12List as E12
+import qualified Test.E13MonadTransformer as E13
+import qualified Test.E14FreeMonad as E14
 
 main :: IO ()
 main = do
@@ -62,6 +64,19 @@ main = do
     , run "E12 Monad left identity" E12.prop_monad_left_id
     , run "E12 Monad right identity" E12.prop_monad_right_id
     , run "E12 Monad associativity" E12.prop_monad_assoc
+    , run "E13 MaybeT Functor identity" E13.prop_maybet_functor_id
+    , run "E13 MaybeT Monad left identity" E13.prop_maybet_monad_left_id
+    , run "E13 MaybeT Monad right identity" E13.prop_maybet_monad_right_id
+    , run "E13 MaybeT Monad associativity" E13.prop_maybet_monad_assoc
+    , run "E13 ReaderT Monad left identity" E13.prop_readert_monad_left_id
+    , run "E13 ReaderT Monad right identity" E13.prop_readert_monad_right_id
+    , run "E13 ReaderT Monad associativity" E13.prop_readert_monad_assoc
+    , run "E13 ReaderT askT" E13.prop_readert_askT
+    , run "E14 Free Functor identity" E14.prop_functor_id
+    , run "E14 Free Functor composition" E14.prop_functor_compose
+    , run "E14 Free Monad left identity" E14.prop_monad_left_id
+    , run "E14 Free Monad right identity" E14.prop_monad_right_id
+    , run "E14 Free Monad associativity" E14.prop_monad_assoc
     ]
   if and results then exitSuccess else exitFailure
 

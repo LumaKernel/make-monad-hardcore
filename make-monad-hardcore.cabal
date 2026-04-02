@@ -46,6 +46,8 @@ test-suite tests
     Test.E10Writer
     Test.E11State
     Test.E12List
+    Test.E13MonadTransformer
+    Test.E14FreeMonad
   build-depends:
     base >= 4.17 && < 5,
     make-monad-hardcore,
