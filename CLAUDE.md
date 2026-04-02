@@ -20,6 +20,12 @@ docker run --rm -v $(pwd):/workspace make-monad-hardcore cabal test --enable-tes
 - `test/Main.hs` — テストランナー
 - `.claude/commands/learn.md` — `/learn` スキル（学習支援）
 
+## ツール・ソフトウェアのインストール案内
+
+- インストールコマンドやURLを案内する際は、必ず公式サイトで確認してから提示する
+- 記憶に頼ってURLやコマンドを提案しない。WebSearchなどで公式情報を確認する
+- 「たぶんこう」で案内しない。確証が持てない場合は公式ページのURLだけ提示してユーザーに確認してもらう
+
 ## 規約
 
 - `NoImplicitPrelude` を使用。必要なものは明示的にインポートする
